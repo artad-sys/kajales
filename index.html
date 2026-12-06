@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gasztró Kalauz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Nagyobb kártyák, hogy elférjenek a plusz adatok */
+        #restaurant-list.grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        #restaurant-list .card {
+            padding: 20px 22px;
+        }
+        #restaurant-list .card h3 {
+            margin: 0 0 4px 0;
+        }
+        .card-details {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(128, 128, 128, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .card-details .row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .card-details .icon {
+            flex: 0 0 1.4em;
+            text-align: center;
+        }
+        .card-details .label {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .card-details .value {
+            word-break: break-word;
+        }
+        .card-details .empty {
+            opacity: 0.55;
+            font-style: italic;
+        }
+        .card-details a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Étterem Kereső</h1>
+            <button id="theme-toggle">🌙/☀️</button>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Keress név vagy cím alapján..." onkeyup="search()">
+        </div>
+
+        <div id="restaurant-list" class="grid"></div>
+    </div>
+
+    <script src="adatok.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function esc(text) {
+            const d = document.createElement('div');
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        const EMPTY = '<span class="empty">Nincs megadva</span>';
+
+        function row(icon, label, valueHtml) {
+            return `
+                <div class="row">
+                    <span class="icon">${icon}</span>
+                    <span><span class="label">${label}:</span> <span class="value">${valueHtml}</span></span>
+                </div>`;
+        }
+
+        // Több telefonszám is lehet, pontosvesszővel elválasztva
+        function phoneHtml(phone) {
+            if (!phone) return EMPTY;
+            return phone.split(';').map(p => p.trim()).filter(Boolean).map(p => {
+                const tel = p.replace(/[^\d+]/g, '');
+                return `<a href="tel:${tel}">${esc(p)}</a>`;
+            }).join(', ');
+        }
+
+        function emailHtml(email) {
+            // csak érvényesnek tűnő címből csinálunk linket
+            if (email.includes('@')) {
+                return `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
+            }
+            return esc(email);
+        }
+
+        function display(data) {
+            const list = document.getElementById('restaurant-list');
+            list.innerHTML = '';
+            // ABC sorrendbe rendezés megjelenítés előtt
+            const sorted = [...data].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
+
+            sorted.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const menuHtml = r.menu ? esc(r.menu) : EMPTY;
+
+                card.innerHTML = `
+                    <h3>${esc(r.name)}</h3>
+                    <p class="subtitle">${esc(r.address || '')}</p>
+                    <div class="card-details">
+                        ${row('🕒', 'Nyitvatartás', r.open ? esc(r.open) : EMPTY)}
+                        ${row('📞', 'Telefon', phoneHtml(r.phone))}
+                        ${r.email ? row('✉️', 'Email', emailHtml(r.email)) : ''}
+                        ${row('🍽️', 'Napi menü', menuHtml)}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function search() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const filtered = RESTAURANT_DATA.filter(r =>
+                r.name.toLowerCase().includes(query) ||
+                (r.address && r.address.toLowerCase().includes(query))
+            );
+            display(filtered);
+        }
+
+        // Indításkor betöltjük az adatokat a JS fájlból
+        display(RESTAURANT_DATA);
+    </script>
+</body>
+</html>
