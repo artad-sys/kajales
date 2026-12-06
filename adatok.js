@@ -276,7 +276,7 @@ const RESTAURANT_DATA = [
     "open": "H-P 11:00-14:30",
     "phone": "+36 84 312 470",
     "email": "",
-    "menu": ""
+    "menu": "H-Sz"
   },
   {
     "id": 1793542500032,
@@ -293,15 +293,6 @@ const RESTAURANT_DATA = [
     "address": "8600 Siófok, Zákonyi Ferenc köz",
     "open": "11:00-23:00",
     "phone": "+36 70 622 2121",
-    "email": "",
-    "menu": ""
-  },
-  {
-    "id": 1793542500034,
-    "name": "Kornélia Cukrászda-Pizzéria",
-    "address": "8600 Siófok, Estike u. 16/A",
-    "open": "10:00-22:00",
-    "phone": "+36 84 314 793",
     "email": "",
     "menu": ""
   },
@@ -410,7 +401,7 @@ const RESTAURANT_DATA = [
     "address": "8600 Siófok Szabadifürdő, Posta utca 2",
     "open": "",
     "phone": "+36 30 541 0113",
-    "email": "info@sanyisarok",
+    "email": "info@sanyisarok.hu",
     "menu": ""
   },
   {
@@ -437,7 +428,7 @@ const RESTAURANT_DATA = [
     "address": "8600 Siófok, Estike utca 16/a",
     "open": "",
     "phone": "+36 20 479 67 45",
-    "email": "korneliasiofokgmail.com",
+    "email": "korneliasiofok@gmail.com",
     "menu": ""
   },
   {
