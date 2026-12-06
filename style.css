@@ -1,22 +1,22 @@
 /* Színváltozók és Alapbeállítások */
 :root {
-    --bg: #ffffff;
-    --text: #333333;
-    --card: #f9f9f9;
+    --bg: #d0d0d0;       /* oldal háttere: szürke */
+    --text: #2b2b2b;
+    --card: #e6e6e6;     /* kártyák háttere: világosabb szürke */
     --accent: #d32f2f; /* Elegáns mélyvörös */
-    --input-bg: #ffffff;
-    --border: #dddddd;
-    --dots: #888888;
+    --input-bg: #f0f0f0;
+    --border: #b5b5b5;
+    --dots: #777777;
 }
 
 .dark-mode {
-    --bg: #121212;
-    --text: #e0e0e0;
-    --card: #1e1e1e;
-    --accent: #ff5252; /* Élénkebb piros sötét módhoz */
-    --input-bg: #2d2d2d;
-    --border: #444444;
-    --dots: #666666;
+    --bg: #1f2937;
+    --text: #e5e7eb;
+    --card: #2d3748;
+    --accent: #ff6b6b;
+    --input-bg: #374151;
+    --border: #4b5563;
+    --dots: #6b7280;
 }
 
 * {
